@@ -23,6 +23,7 @@ public class P2pController {
 	@PostMapping("/sendMessage")
 	public String sendMessageP2p(@RequestParam String message) {
 		jmsTemplate.convertAndSend(queue, message);
+		System.out.println(message);
 		return "P2p message send successfully"+message;
 	}
 }
